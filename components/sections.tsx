@@ -3,6 +3,7 @@
 import { Check, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { appPath } from '@/lib/site-path';
 import { AnimatedCounter, Button, Container, ProgressBar, Reveal, SectionTitle } from './ui';
 
@@ -57,7 +58,8 @@ export function StorySection({ story }: Pick<Data, 'story'>) {
 }
 
 export function GoalSection({ goal, raised }: Pick<Data, 'goal' | 'raised'>) {
-  const items = ['Зняти 4 нових відео', 'Оплатити монтаж', 'Виділити 10 днів для роботи над каналом'];
+  const isRussian = (usePathname() || '').startsWith('/ru');
+  const items = isRussian ? ['Снять 4 новых видео', 'Оплатить монтаж', 'Выделить 10 дней для работы над каналом'] : ['Зняти 4 нових відео', 'Оплатити монтаж', 'Виділити 10 днів для роботи над каналом'];
   const progress = goal ? (raised / goal) * 100 : 0;
 
   return (
@@ -66,7 +68,7 @@ export function GoalSection({ goal, raised }: Pick<Data, 'goal' | 'raised'>) {
         <Reveal>
           <div className="grid gap-16 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
             <div>
-              <p className="eyebrow mb-7">Ціль на цей місяць</p>
+              <p className="eyebrow mb-7">{isRussian ? 'Цель на этот месяц' : 'Ціль на цей місяць'}</p>
               <div className="display text-7xl font-medium md:text-9xl">
                 <AnimatedCounter value={goal} /> <span className="text-3xl tracking-[-.06em] md:text-5xl">грн</span>
               </div>
@@ -80,7 +82,7 @@ export function GoalSection({ goal, raised }: Pick<Data, 'goal' | 'raised'>) {
             </div>
 
             <div>
-              <p className="mb-7 text-lg font-medium">Завдяки цьому вдасться</p>
+              <p className="mb-7 text-lg font-medium">{isRussian ? 'Благодаря этому получится' : 'Завдяки цьому вдасться'}</p>
               <ul className="space-y-5">
                 {items.map(item => (
                   <li key={item} className="flex items-start gap-3 text-black/65">
@@ -142,6 +144,7 @@ export function SupportCards({ services, products }: Pick<Data, 'services' | 'pr
 }
 
 function FloatingNotifications({ supporters }: { supporters: Supporter[] }) {
+  const isRussian = (usePathname() || '').startsWith('/ru');
   const [supporter, setSupporter] = useState<Supporter | null>(null);
 
   useEffect(() => {
@@ -178,8 +181,8 @@ function FloatingNotifications({ supporters }: { supporters: Supporter[] }) {
             {supporter.name}
           </span>
           <div className="text-sm">
-            <p>+{supporter.amount} грн {supporter.source ?? 'на підтримку'}</p>
-            <p className="mt-0.5 text-xs text-[#59af42]">Новий учасник проєкту</p>
+            <p>+{supporter.amount} грн {isRussian ? 'через продукт' : supporter.source ?? 'на підтримку'}</p>
+            <p className="mt-0.5 text-xs text-[#59af42]">{isRussian ? 'Новый участник проекта' : 'Новий учасник проєкту'}</p>
           </div>
         </motion.div>
       )}
@@ -188,12 +191,13 @@ function FloatingNotifications({ supporters }: { supporters: Supporter[] }) {
 }
 
 export function SupportersBoard({ supporters }: Pick<Data, 'supporters'>) {
+  const isRussian = (usePathname() || '').startsWith('/ru');
   return (
     <section className="bg-[#fbfcfa] py-28 md:py-40">
       <Container>
         <Reveal>
-          <SectionTitle eyebrow="Дошка пошани">Перші люди проєкту</SectionTitle>
-          <p className="mt-5 text-black/55">Ті, хто обрав бути біля початку.</p>
+          <SectionTitle eyebrow={isRussian ? 'Доска почёта' : 'Дошка пошани'}>{isRussian ? 'Первые люди проекта' : 'Перші люди проєкту'}</SectionTitle>
+          <p className="mt-5 text-black/55">{isRussian ? 'Те, кто решил быть рядом с самого начала.' : 'Ті, хто обрав бути біля початку.'}</p>
         </Reveal>
 
         {supporters.length ? (
@@ -214,10 +218,10 @@ export function SupportersBoard({ supporters }: Pick<Data, 'supporters'>) {
             ))}
           </div>
         ) : (
-          <p className="mt-14 text-sm text-black/35">Тут з&apos;являться імена тих, хто підтримає шлях.</p>
+          <p className="mt-14 text-sm text-black/35">{isRussian ? 'Здесь появятся имена тех, кто поддержит путь.' : 'Тут з&apos;являться імена тих, хто підтримає шлях.'}</p>
         )}
 
-        <p className="mt-8 text-xs text-black/35">Дані оновлюються один раз на добу.</p>
+        <p className="mt-8 text-xs text-black/35">{isRussian ? 'Данные обновляются один раз в сутки.' : 'Дані оновлюються один раз на добу.'}</p>
       </Container>
       <FloatingNotifications supporters={supporters} />
     </section>
@@ -225,22 +229,23 @@ export function SupportersBoard({ supporters }: Pick<Data, 'supporters'>) {
 }
 
 export function Timeline({ timeline }: Pick<Data, 'timeline'>) {
+  const isRussian = (usePathname() || '').startsWith('/ru');
   return (
     <section className="overflow-hidden py-28 md:py-44">
       <Container>
         <Reveal>
-          <SectionTitle eyebrow="Шлях">Рухаємося далі.</SectionTitle>
+          <SectionTitle eyebrow={isRussian ? 'Путь' : 'Шлях'}>{isRussian ? 'Двигаемся дальше.' : 'Рухаємося далі.'}</SectionTitle>
         </Reveal>
 
         <div className="mt-16 flex min-w-max gap-0">
           {timeline.map(item => (
             <Reveal key={item.title} className="w-52 md:w-64">
               <div className="flex items-center">
-                <span className={`h-3 w-3 rounded-full ${item.current ? 'bg-leaf ring-8 ring-mist' : 'bg-black/15'}`} />
-                <span className="h-px flex-1 bg-black/10" />
+                <span className={`rounded-full ${item.current ? 'h-4 w-4 bg-leaf ring-8 ring-mist' : item.date ? 'h-3 w-3 bg-leaf' : 'h-3 w-3 bg-black/15'}`} />
+                <span className={`h-px flex-1 ${item.date || item.current ? 'bg-leaf/60' : 'bg-black/10'}`} />
               </div>
               <p className={`mt-6 max-w-40 text-sm leading-snug ${item.current ? 'font-semibold' : 'text-black/52'}`}>
-                {item.title}
+                {isRussian ? ({'Запуск сайту':'Запуск сайта','Перша покупка':'Первая покупка','Перше нове відео':'Первое новое видео','Підключена партнерська програма':'Подключена партнёрская программа','5 500 підписників':'5 500 подписчиков','10 000 підписників':'10 000 подписчиков','Перший місяць життя лише завдяки YouTube':'Первый месяц жизни только благодаря YouTube'} as Record<string,string>)[item.title] ?? item.title : item.title}
               </p>
               {item.date && <p className="mt-2 text-xs text-[#58ad3f]">{item.date}</p>}
             </Reveal>
@@ -252,11 +257,12 @@ export function Timeline({ timeline }: Pick<Data, 'timeline'>) {
 }
 
 export function LatestVideo({ video }: Pick<Data, 'video'>) {
+  const isRussian = (usePathname() || '').startsWith('/ru');
   return (
     <section className="pb-28 md:pb-44">
       <Container>
         <Reveal>
-          <SectionTitle eyebrow="Щоденник">Останнє відео</SectionTitle>
+          <SectionTitle eyebrow={isRussian ? 'Дневник' : 'Щоденник'}>{isRussian ? 'Последнее видео' : 'Останнє відео'}</SectionTitle>
         </Reveal>
         <Reveal className="mt-14 overflow-hidden rounded-[1.5rem] bg-[#141714] shadow-soft">
           <div className="aspect-video">

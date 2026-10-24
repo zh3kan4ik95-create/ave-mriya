@@ -1,4 +1,4 @@
-import { Header } from '@/components/header';
+import { LocalizedHeader as Header } from '@/components/localized-header';
 import { Footer } from '@/components/sections';
 import { Container, Reveal, SectionTitle } from '@/components/ui';
 

@@ -1,0 +1,9 @@
+import { ArrowUpRight } from 'lucide-react';
+import { LocalizedHeader as Header } from '@/components/localized-header';
+import { RussianFooter } from '@/components/russian-footer';
+import { Container, Reveal, SectionTitle } from '@/components/ui';
+const offers=[['01','Маркетинг','Стратегия и направление для следующих шагов.','https://firstchoice.qzz.io/services/'],['02','LinkedIn','Аудит видимости профиля.','https://firstchoice.qzz.io/services/linkedin-visibility-audit/'],['03','Цифровые продукты','Готовые материалы для движения вперёд.','https://firstchoice.qzz.io/free/#premium-products'],['04','Курс по LinkedIn','Инструменты и поддержка, чтобы стать известным.','https://firstchoice.qzz.io/frame/'],['05','Reels','Как создавать контент на миллионы?','https://deepviews.qd.je/'],['06','Поддержать путь','Добровольный вклад, который освобождает время для новых видео.','/ru/support'],['07','Туризм','Продукты, которые сделают отдых лучше.','/ru/offers/tourism']];
+export default function RussianOffers(){return <main><Header/><section className="py-24 md:py-36"><Container><Reveal><SectionTitle eyebrow="Мои услуги для вас">Способы быть рядом.</SectionTitle><p className="mt-6 max-w-xl text-lg text-black/55">100% отсюда идут на мечту.</p></Reveal><div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{offers.map(([n,t,x,h])=><Reveal key={n}><a href={h} target={h.startsWith('/ru')?undefined:'_blank'} rel="noreferrer" className="group flex min-h-64 flex-col rounded-[1.5rem] border border-black/[.07] p-7 transition hover:-translate-y-1 hover:shadow-soft"><span className="text-sm text-black/35">{n}</span><h2 className="mt-6 flex min-h-20 items-end text-3xl font-medium">{t}</h2><p className="mt-3 text-sm text-black/55">{x}</p><ArrowUpRight className="mt-7 transition group-hover:translate-x-1 group-hover:-translate-y-1" size={19}/></a></Reveal>)}</div></Container></section><RussianFooter/></main>}
+
+
+

@@ -1,5 +1,5 @@
 import data from '@/data/data.json';
-import { Header } from '@/components/header';
+import { LocalizedHeader as Header } from '@/components/localized-header';
 import { Hero } from '@/components/hero';
 import { Footer, GoalSection, LatestVideo, StorySection, SupportCards, SupportersBoard, Timeline } from '@/components/sections';
 

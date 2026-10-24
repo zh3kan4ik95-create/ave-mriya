@@ -1,4 +1,4 @@
-import { Header } from '@/components/header';
+import { LocalizedHeader as Header } from '@/components/localized-header';
 import { Footer } from '@/components/sections';
 import { Container, Reveal, SectionTitle } from '@/components/ui';
 
@@ -63,6 +63,10 @@ const notes = [
     text: 'Підсумок місяця. Статистика.',
     metric: 'Опубліковано 17 відео: 3 горизонтальних і 14 вертикальних.',
     stats: ['22 233 перегляди', '🌎 Аудиторія: 5284 (+70 за місяць)'],
+  },
+  {
+    date: '15.10.26',
+    text: 'Нове відео. У ньому вдалося зробити 3 інтеграції - рекорд за значимістю та вартістю інтеграцій.',
   },
 ];
 
